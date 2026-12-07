@@ -2,9 +2,11 @@
 # A repository calls it from its own workflow:
 #   jobs:
 #     vale:
-#       uses: Erlbon/.github/.github/workflows/docs-style.yml@style-v1
+#       uses: Erlbon/.github/.github/workflows/docs-style.yml@style-v2
+# The caller must give the permission "checks: write" (see STYLE.md, "Your repository's part").
 # Vale reads the calling repository's .vale.ini; its Packages line fetches the shared rules (styles/Erlbon).
-# The check notes changed lines on the pull request. It never fails the run.
+# The check notes changed lines on the pull request, in a check of its own named "vale". It never fails the run.
+# It uses a check, not the notes of the workflow run, because GitHub shows only 10 of those for each step.
 name: Docs style (shared)
 
 on:
@@ -17,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   vale:
@@ -29,3 +32,4 @@ jobs:
           sync: true
           fail_on_error: false
           filter_mode: added
+          reporter: github-pr-check

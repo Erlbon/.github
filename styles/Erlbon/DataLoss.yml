@@ -2,6 +2,8 @@
 extends: existence
 message: "This text tells of a step that destroys data. Is there a WARNING before the step (STYLE.md in Erlbon/.github, rule 8)?"
 level: suggestion
+# Text in a quote block is not checked: a WARNING block is a quote block, and it is where such a step should be told.
+scope: ~blockquote
 ignorecase: true
 tokens:
   - erases?

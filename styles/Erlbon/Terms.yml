@@ -1,0 +1,10 @@
+# Erlbon/.github STYLE.md rule 5: names that are the same in every repository.
+# Each repository keeps its own names in its own style (.vale/styles/<Repo>/Terms.yml).
+extends: substitution
+message: "Use '%s', not '%s' (STYLE.md in Erlbon/.github, rule 5)."
+level: warning
+ignorecase: false
+swap:
+  ErlBon: Erlbon
+  e-mail: email
+  E-mail: Email

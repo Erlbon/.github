@@ -1,0 +1,31 @@
+# Docs style, shared by every Erlbon repository (STYLE.md, "How the check works").
+# A repository calls it from its own workflow:
+#   jobs:
+#     vale:
+#       uses: Erlbon/.github/.github/workflows/docs-style.yml@style-v1
+# Vale reads the calling repository's .vale.ini; its Packages line fetches the shared rules (styles/Erlbon).
+# The check notes changed lines on the pull request. It never fails the run.
+name: Docs style (shared)
+
+on:
+  workflow_call:
+    inputs:
+      vale-version:
+        description: The Vale version to run.
+        type: string
+        default: '3.30.0'
+
+permissions:
+  contents: read
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: errata-ai/vale-action@518a9136acc6e6668ce7c00d367051e0941e87ff # v3.0.0
+        with:
+          version: ${{ inputs.vale-version }}
+          sync: true
+          fail_on_error: false
+          filter_mode: added

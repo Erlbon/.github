@@ -104,6 +104,11 @@ In a program, the same warning comes before the button, with the warning colour 
 
 Use `> [!NOTE]` for useful information that is not a risk. Do not use the other GitHub blocks.
 
+<!-- vale off -->
+The check notes the words of such a step (erase, wipe, overwrite, cannot be undone) everywhere but in a quote block.
+So it does not note the words in the warning itself.
+<!-- vale on -->
+
 ### 9. No private notes in user text
 
 <!-- vale off -->
@@ -155,7 +160,7 @@ A repository that uses these rules has four small parts:
    ```ini
    StylesPath = .vale/styles
    MinAlertLevel = suggestion
-   Packages = https://github.com/Erlbon/.github/archive/refs/tags/style-v1.zip
+   Packages = https://github.com/Erlbon/.github/archive/refs/tags/style-v2.zip
 
    # Developer text: plain style, longer sentences allowed.
    [{CLAUDE.md,docs/dev/**/*.md}]
@@ -184,9 +189,10 @@ A repository that uses these rules has four small parts:
        paths: ['**/*.md', '.vale.ini', '.vale/**', '.github/workflows/docs-style.yml']
    permissions:
      contents: read
+     checks: write
    jobs:
      vale:
-       uses: Erlbon/.github/.github/workflows/docs-style.yml@style-v1
+       uses: Erlbon/.github/.github/workflows/docs-style.yml@style-v2
    ```
 
 Also add `.vale/styles/Erlbon/` to `.gitignore`: Vale downloads it, so it is not kept in the repository.
@@ -198,7 +204,8 @@ Also add `.vale/styles/Erlbon/` to `.gitignore`: Vale downloads it, so it is not
 change to the rules does not change its check until it moves to the new tag.
 
 - On a pull request that changes Markdown, the **Docs style** workflow runs Vale. It adds a note to each changed line
-  that breaks a rule.
+  that breaks a rule. The notes are in the check named **vale**, and in the "Files changed" tab.
+- The check needs the permission `checks: write` to add its notes. The caller workflow gives it.
 - The check never stops a merge. A note is a warning or a suggestion, not an error.
 - Vale does not check the text in code blocks or in `code`.
 - To check on your own PC: get Vale from vale.sh. In the repository folder, run `vale sync` once, then
@@ -213,3 +220,6 @@ Vale cannot see if a procedure uses the active voice, or if each step has one ac
 1. Change `STYLE.md` and the files in `styles/Erlbon/` together, in one pull request.
 2. After the merge, make a new tag (`style-v2`).
 3. Move each repository to the new tag in its `.vale.ini` and its caller workflow.
+
+**From `style-v1` to `style-v2`:** in `.vale.ini`, change the tag in the `Packages` line. In the caller workflow,
+change the tag in `uses:`, and add `checks: write` under `permissions:`.

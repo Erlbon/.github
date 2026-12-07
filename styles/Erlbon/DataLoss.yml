@@ -1,0 +1,12 @@
+# Erlbon/.github STYLE.md rule 8: a step that destroys data has a WARNING before it.
+extends: existence
+message: "This text tells of a step that destroys data. Is there a WARNING before the step (STYLE.md in Erlbon/.github, rule 8)?"
+level: suggestion
+ignorecase: true
+tokens:
+  - erases?
+  - wipes?
+  - overwrites?
+  - cannot be undone
+  - permanently
+  - for good

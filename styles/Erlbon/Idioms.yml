@@ -1,0 +1,15 @@
+# Erlbon/.github STYLE.md rule 10: words that a translator or a reader with weak English can read wrongly.
+# A repository adds its own words in its own style (.vale/styles/<Repo>/Idioms.yml).
+extends: existence
+message: "'%s' can be hard to translate. See STYLE.md in Erlbon/.github, rule 10."
+level: suggestion
+ignorecase: true
+tokens:
+  - grab
+  - a mixed bag
+  - nerves of steel
+  - good luck
+  - mind the gap
+  - pretty (?:fast|fresh|good|much|sure)
+  - dev box
+  - cheeky
